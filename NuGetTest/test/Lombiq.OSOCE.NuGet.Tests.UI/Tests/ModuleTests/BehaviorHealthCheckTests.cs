@@ -1,5 +1,4 @@
 using Lombiq.Hosting.Tenants.HealthChecks.Tests.UI.Extensions;
-using Lombiq.Tests.UI.Extensions;
 using Microsoft.Extensions.Logging;
 using System.Threading.Tasks;
 using Xunit;
@@ -18,10 +17,9 @@ public class BehaviorHealthCheckTests : UITestBase
         .AddConfiguration(configuration =>
         {
             configuration.ConfigureTenantHealthCheckTests();
-            configuration.AssertAppLogsAsync = app =>
-                app.LogsShouldNotContainAsync(
-                    logEntry => logEntry.Level >= LogLevel.Error && logEntry.IsNotHealthCheckError(),
-                    configuration.TestCancellationToken);
+            configuration.MinimumLogLevel = LogLevel.Error;
+            configuration.AppLogFilters[nameof(ApplicationLogEntryExtensions.IsNotHealthCheckError)] =
+                logEntry => logEntry.IsNotHealthCheckError();
         })
         .RunAsync(context => context.TestHealthChecksAsync("Lombiq.OSOCE.NuGet.BasicOrchardFeaturesTests"));
 }
