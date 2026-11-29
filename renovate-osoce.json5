@@ -31,10 +31,15 @@
             matchUpdateTypes: ['minor', 'patch', 'pin', 'pinDigest'],
         },
         {
-            // This overrides Orchard Core's dependency for security; check whether it is still necessary instead of
-            // updating it automatically.
-            matchPackageNames: ['HtmlSanitizer'],
+            // These override Orchard Core's dependencies for security; check whether each is still necessary instead
+            // of updating it automatically.
+            matchPackageNames: ['HtmlSanitizer', 'MySqlConnector'],
             enabled: false,
+        },
+        {
+            // MailKit 5 uses MimeKit.Core, which conflicts with Orchard Core's MimeKit 4 dependency.
+            matchPackageNames: ['MailKit'],
+            allowedVersions: '< 5.0.0',
         },
     ]
 }
