@@ -13,5 +13,5 @@ public class InputTests : UITestBase
 
     [Fact]
     public Task FillingNumericFieldShouldWork() =>
-        InputTestCases.FillingNumericFieldShouldWorkAsync(TestBuilder, "en-US", "hu-HU");
+        InputTestCases.FillingNumericFieldShouldWorkAsync(TestBuilder);
 }
