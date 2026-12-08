@@ -32,7 +32,7 @@ public class BehaviorChartJsTests : UITestBase
         var json = JsonSerializer.Serialize(data);
         json.ShouldBe("{\"align\":\"start\",\"anchor\":\"center\",\"offset\":3.14,\"font\":{\"size\":16.5,\"weight\":\"bold\"}}");
 
-        var deserialized = JsonSerializer.Deserialize<DataLabelAlignmentConfiguration>(json);
+        var deserialized = JsonSerializer.Deserialize<DataLabelAlignmentConfiguration>(json).ShouldNotBeNull();
         deserialized.Align.ShouldBe(data.Align);
         deserialized.Anchor.ShouldBe(data.Anchor);
         deserialized.Font.IsBold.ShouldBe(data.Font.IsBold);
