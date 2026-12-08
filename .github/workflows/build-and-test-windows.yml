@@ -18,7 +18,7 @@ jobs:
     if: github.ref_name != github.event.repository.default_branch &&
         github.event.label.name == 'run-windows-build'
     name: Remove Run Windows Build Label
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 2
     steps:
       - name: Remove Run Windows Build Label
@@ -123,7 +123,7 @@ jobs:
         github.event.label.name == 'run-windows-build' ||
         (github.event.review.state == 'APPROVED' && contains(github.event.pull_request.labels.*.name, 'requires-windows-build'))
     name: PowerShell Static Code Analysis Windows
-    uses: Lombiq/PowerShell-Analyzers/.github/workflows/static-code-analysis.yml@dev
+    uses: Lombiq/PowerShell-Analyzers/.github/workflows/static-code-analysis.yml@issue/INFRA-176
     with:
       machine-types: '["windows-2025"]'
       run-windows-powershell: 'false'
@@ -141,7 +141,7 @@ jobs:
 
   remove-windows-build-warning-label:
     name: Remove Windows Build Warning Label
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 2
     needs: [build-and-test-larger-runners, build-and-test-nuget-test, asset-lint, powershell-static-code-analysis]
     steps:
