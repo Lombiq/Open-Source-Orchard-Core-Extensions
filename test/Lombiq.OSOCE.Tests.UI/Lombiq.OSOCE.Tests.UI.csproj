@@ -46,5 +46,11 @@
     <ProjectReference Include="..\Lombiq.UITestingToolbox\Lombiq.Tests.UI.Tests.UI\Lombiq.Tests.UI.Tests.UI.csproj" />
   </ItemGroup>
 
+  <!-- Security Updates for Orchard Core - make sure to check if these are still necessary -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Identity.Web" Version="4.19.0" NoWarn="NU1510" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" NoWarn="NU1510" />
+  </ItemGroup>
+
   <Import Project="../../src/Utilities/Lombiq.MSBuild.Targets/Lombiq.MSBuild.OrchardCore.Tests.UI.Sdk/Sdk/Import.targets" />
 </Project>
