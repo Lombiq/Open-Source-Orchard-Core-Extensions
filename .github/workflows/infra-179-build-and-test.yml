@@ -346,7 +346,7 @@ jobs:
         run: |
           set -euo pipefail
           restored=false
-          if [[ "$MODE" == persistent && "${WARPBUILD_SNAPSHOT_KEY:-}" == i179 ]]; then
+          if [[ "$MODE" == persistent && "${WARPBUILD_SNAPSHOT_KEY:-}" == i179b ]]; then
             restored=true
           elif [[ "$MODE" == drive ]] &&
             grep -Fxq -- "$GITHUB_REPOSITORY@$BENCHMARK_REVISION" "$HOME/.nuget/packages/.infra-179-seed" 2>/dev/null; then
