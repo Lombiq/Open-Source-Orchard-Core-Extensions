@@ -61,6 +61,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" NoWarn="NU1510" />
+    <!-- Override the vulnerable version pulled in transitively by Orchard Core. -->
+    <PackageReference Include="Microsoft.Identity.Web" Version="4.16.1" NoWarn="NU1510" />
     <PackageReference Include="OrchardCore.Application.Cms.Targets" Version="$(OrchardCoreVersion)" />
     <PackageReference Include="OrchardCore.Logging.NLog" Version="$(OrchardCoreVersion)" />
   </ItemGroup>
