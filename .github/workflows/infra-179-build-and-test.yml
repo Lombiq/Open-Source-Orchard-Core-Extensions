@@ -507,6 +507,10 @@ jobs:
             exit 1
           fi
           # Keep the public Git objects and tracked files for the next checkout.
+          # Containerized UI tests write report files as a different user inside their test output.
+          # Restore the runner's ownership only within these temporary, generated report directories.
+          find "$workspace/test" -type d -path '*/bin/Debug/net10.0/Temp' -prune \
+            -exec sudo chown -R --no-dereference -- "$(id -u):$(id -g)" {} +
           git reset --hard "$BENCHMARK_REVISION"
           git submodule foreach --recursive 'git reset --hard && git clean -ffdx'
           git clean -ffdx
