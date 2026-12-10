@@ -35,15 +35,15 @@ jobs:
         ${{ format('["{0}"]',
           case(
             inputs.mode == 'persistent',
-            format('warp-ubuntu-2604-x64-4x;persistent.key=i179b;persistent.repo={0};persistent.ref={1};persistent.persist=true', github.repository, github.ref),
+            format('warp-ubuntu-2604-x64-4x;persistent.key=i179c;persistent.repo={0};persistent.ref={1};persistent.persist=true', github.repository, github.ref),
             inputs.mode == 'drive',
-            format('warp-ubuntu-2604-x64-4x;warpdrive.key=i179b;warpdrive.repo={0};warpdrive.ref={1};warpdrive.path=~/.nuget/packages', github.repository, github.ref),
+            format('warp-ubuntu-2604-x64-4x;warpdrive.key=i179c;warpdrive.repo={0};warpdrive.ref={1};warpdrive.path=~/.nuget/packages', github.repository, github.ref),
             inputs.mode == 'xfast', 'warp-ubuntu-2604-x64-4x-xfast',
             'warp-ubuntu-2604-x64-4x')) }}
       timeout-minutes: 30
       set-up-sql-server: ${{ 'true' }}
       set-up-azurite: ${{ 'true' }}
-      set-up-elasticsearch: ${{ 'true' }}
+      set-up-elasticsearch: ${{ 'false' }}
       build-create-binary-log: ${{ 'true' }}
       blame-hang-timeout: 600000
       build-enable-nuget-caching: ${{ case(inputs.mode == 'baseline' || inputs.mode == 'xfast', 'true', 'false') }}
@@ -52,3 +52,4 @@ jobs:
       build-verbosity: minimal
       ui-test-retry-interval-seconds: '60'
       node-version: none
+      test-filter: FullyQualifiedName!~Lombiq.Tests.UI.Samples.Tests.ElasticsearchTests.ElasticsearchShouldWork

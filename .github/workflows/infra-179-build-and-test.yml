@@ -346,7 +346,7 @@ jobs:
         run: |
           set -euo pipefail
           restored=false
-          if [[ "$MODE" == persistent && "${WARPBUILD_SNAPSHOT_KEY:-}" == i179b ]]; then
+          if [[ "$MODE" == persistent && "${WARPBUILD_SNAPSHOT_KEY:-}" == i179c ]]; then
             restored=true
           elif [[ "$MODE" == drive ]] &&
             grep -Fxq -- "$GITHUB_REPOSITORY@$BENCHMARK_REVISION" "$HOME/.nuget/packages/.infra-179-seed" 2>/dev/null; then
@@ -494,7 +494,6 @@ jobs:
           [[ "$(pwd -P)" == "$workspace" && "$workspace" != / ]]
           [[ "$(basename -- "$workspace")" == "${GITHUB_REPOSITORY#*/}" ]]
           [[ "$(git rev-parse HEAD)" == "$BENCHMARK_REVISION" ]]
-          docker compose -p elasticsearch -f Elasticsearch/docker-compose.yml down --volumes
           docker rm --force --volumes uitt-sqlserver
           # Stop the npm-installed Azurite emulator before deleting its data in the checkout.
           azurite='^([^ ]*/)?node [^ ]*/azurite( |$)'
