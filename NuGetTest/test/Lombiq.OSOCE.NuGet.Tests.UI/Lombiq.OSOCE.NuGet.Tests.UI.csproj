@@ -43,4 +43,10 @@
     <ProjectReference Include="..\..\src\Lombiq.OSOCE.NuGet.Web\Lombiq.OSOCE.NuGet.Web.csproj" />
   </ItemGroup>
 
+  <!-- Security Updates for Orchard Core - make sure to check if these are still necessary -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Identity.Web" NoWarn="NU1510" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" NoWarn="NU1510" />
+  </ItemGroup>
+
 </Project>
