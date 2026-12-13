@@ -72,6 +72,7 @@
   <!-- Security Updates for Orchard Core - make sure to check if these are still necessary -->
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.14" NoWarn="NU1510" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.2.1" />
   </ItemGroup>
 
 </Project>
