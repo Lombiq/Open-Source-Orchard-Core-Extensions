@@ -1,9 +1,7 @@
-<Project Sdk="Microsoft.NET.Sdk.Web" TreatAsLocalProperty="NuGetAuditMode">
+<Project Sdk="Lombiq.MSBuild.OrchardCore.Web.Sdk/2.1.2-alpha.5.osoe-1344">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <NuGetAuditMode>all</NuGetAuditMode>
-    <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
     <!-- Test value for Lombiq.Hosting.BuildVersionDisplay. Intentionally different than the value in its props file. -->
     <BuildVersionDisplay_BuildUrl>
       https://github.com/Lombiq/Open-Source-Orchard-Core-Extensions/actions/runs/456
@@ -58,29 +56,11 @@
     <PackageReference Include="Lombiq.Privacy.Samples" />
     <PackageReference Include="Lombiq.SetupExtensions" />
     <PackageReference Include="Lombiq.Tests.UI.AdminTheme" />
-    <PackageReference Include="Lombiq.Tests.UI.AppExtensions" />
-    <PackageReference Include="Lombiq.Tests.UI.Shortcuts" />
     <PackageReference Include="Lombiq.UIKit" />
     <PackageReference Include="Lombiq.UIKit.Widgets" />
     <PackageReference Include="Lombiq.UIKit.Widgets.Tests.UI" />
     <PackageReference Include="Lombiq.VueJs.Resources" />
     <PackageReference Include="Lombiq.Walkthroughs" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="OrchardCore.Logging.NLog" />
-    <PackageReference Include="OrchardCore.Application.Cms.Targets" />
-  </ItemGroup>
-
-  <!-- SixLabors.ImageSharp 3.1.x pulled in by Orchard Core has no patched 3.1.x version, and 3.2.0+ requires a Six Labors
-       license key when referenced directly. Remove these once Orchard Core references a patched version. -->
-  <ItemGroup>
-    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-gwg2-r3hj-4w44" />
-    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j3p4-wp97-rph4" />
-    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j9gm-c75j-xc9q" />
-    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-jjfr-hcj7-qf5w" />
-    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-v76p-62qx-wwq2" />
-    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-wmxv-xphr-5c9g" />
   </ItemGroup>
 
   <ItemGroup>
