@@ -23,7 +23,7 @@ Invoke the skill and it will prompt you for a Jira work item key (e.g. `OSOE-123
 | 2     | Implementation    | Check out/merge PR branches into `issue/` branch, fix build issues |
 | 3     | GitHub Actions    | Update workflow references as needed                     |
 | 4     | PR Creation       | Open PRs in correct dependency order                     |
-| 5     | Finalization      | Revert temp references, merge to `dev` when approved     |
+| 5     | Finalization      | Revert temp references, merge when approved, and return the superproject and submodules to local `dev` |
 
 Every phase transition requires **explicit user approval**. The skill will never proceed without it.
 

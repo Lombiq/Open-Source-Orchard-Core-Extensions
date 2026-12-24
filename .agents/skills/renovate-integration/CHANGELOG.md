@@ -352,3 +352,12 @@ Reason: A containing repository must not reference submodule commits that have n
 - Documented verification and the Phase 4 approval coverage for the expected `validate-gha-refs` failure after a ref-only revert to `@dev`.
 
 Reason: An unapproved PR expects issue-branch refs even though finalization must restore `@dev` before merging.
+
+---
+
+## 2026-12-24
+
+**Leave the workspace on local `dev` after finalization**
+
+- `SKILL.md` (v1.11): after the final merge, check out local `dev` in the superproject and all initialized submodules, including nested submodules. Verify each branch matches `origin/dev`, and stop if updating it would discard local commits.
+- Reason: checking out `origin/dev` left the superproject in detached `HEAD` instead of ready to use on `dev`.
