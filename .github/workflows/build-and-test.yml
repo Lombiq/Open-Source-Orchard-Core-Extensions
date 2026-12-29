@@ -21,8 +21,8 @@ jobs:
       set-up-elasticsearch: 'true'
       build-create-binary-log: 'true'
       blame-hang-timeout: 600000
-      build-enable-nuget-caching: 'false'
-      build-enable-npm-caching: 'false'
+      # Package caching is off: on WarpBuild runners, restoring and saving the ~1.6 GB cache took as long as
+      # restoring the packages without it.
       # This way, we can see Node.js build issues in the build log.
       build-verbosity: minimal
       ui-test-retry-interval-seconds: '60'
