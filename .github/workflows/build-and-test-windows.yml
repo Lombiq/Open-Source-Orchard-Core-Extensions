@@ -40,7 +40,6 @@ jobs:
     with:
       parent-job-name: root-solution-larger-runners
       machine-types: '["warp-windows-2025-x64-8x"]'
-      free-up-space: 'true'
       timeout-minutes: 50
       set-up-sql-server: 'true'
       set-up-azurite: 'true'
