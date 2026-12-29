@@ -21,8 +21,8 @@ jobs:
       set-up-elasticsearch: 'true'
       build-create-binary-log: 'true'
       blame-hang-timeout: 600000
-      build-enable-nuget-caching: 'true'
-      build-enable-npm-caching: 'true'
+      build-enable-nuget-caching: 'false'
+      build-enable-npm-caching: 'false'
       # This way, we can see Node.js build issues in the build log.
       build-verbosity: minimal
       ui-test-retry-interval-seconds: '60'
