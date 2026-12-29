@@ -39,4 +39,9 @@
     <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-wmxv-xphr-5c9g" />
   </ItemGroup>
 
+  <!-- Lucene.Net.Analysis.Common, coming from Orchard Core, until it's updated to 4.8.0-beta00018 or later. -->
+  <ItemGroup>
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-m739-f9cm-66x2" />
+  </ItemGroup>
+
 </Project>
