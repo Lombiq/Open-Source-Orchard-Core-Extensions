@@ -26,7 +26,7 @@
        See https://github.com/Lombiq/Open-Source-Orchard-Core-Extensions/issues/423. -->
   <PropertyGroup>
     <AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
-    <OrchardCoreVersion>3.0.1</OrchardCoreVersion>
+    <OrchardCoreVersion>3.0.2</OrchardCoreVersion>
   </PropertyGroup>
 
   <!-- Projects without a Lombiq MSBuild SDK also need the ImageSharp suppressions until Orchard Core drops it. -->
