@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <TieredCompilation>true</TieredCompilation>
-    <OrchardCoreVersion>3.0.1</OrchardCoreVersion>
+    <OrchardCoreVersion>3.0.2</OrchardCoreVersion>
   </PropertyGroup>
 
   <Import Project="..\Utilities\Lombiq.MSBuild.Targets\Lombiq.MSBuild.OrchardCore.Web.Sdk\Sdk\Import.props" />
